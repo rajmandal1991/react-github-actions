@@ -16,9 +16,12 @@ jobs:
           cache: npm
       - name: install dependency
         run: npm ci
-        
+
       - name: run eslint
         run: npm run lint 
+
+      - name: run tests
+        run: npm run test
 
       - name: make react build
         run: npm run build
