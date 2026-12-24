@@ -10,6 +10,7 @@ function App() {
   return (
     <>
       <h1>Raj Mandal</h1>
+      <h2>React Github actions</h2>
     </>
   );
 }
