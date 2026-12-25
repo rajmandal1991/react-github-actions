@@ -62,16 +62,9 @@ jobs:
           path: dist/
           logRetentionInDays: 7
 
-  deploy-job:
-    needs: [lint-job, test-job, build-job]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        
       - name: "install vercel cli"
         run: npm install -g vercel
 
       - name: "deploy to vercel"
-        run: vercel --prod --yes --token="${{ secrets.VERCEL_TOKEN }}"
+        run: vercel deploy dist --prod --yes --token="${{ secrets.VERCEL_TOKEN }}"
 
